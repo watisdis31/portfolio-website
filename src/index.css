@@ -11,9 +11,9 @@
   --color-accent-hover: #6f241c;
   --color-moss: #3f5b3a;
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Switzer", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
 }
 
 html {
@@ -27,7 +27,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -39,19 +39,47 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-paper));
+  background: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-optical-sizing: auto;
   text-wrap: balance;
+}
+
+.display-xl,
+.display-l,
+.display-m {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.display-xl {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.display-l {
+  font-weight: 300;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+}
+
+.display-m {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
 }
 
 p {
@@ -85,10 +113,10 @@ a {
 .eyebrow {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-ink-mute);
 }
@@ -221,8 +249,8 @@ a {
 
 @media (hover: hover) {
   .gallery-nav:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
+    color: var(--color-ink);
+    border-color: var(--color-ink);
     background: var(--color-paper);
   }
 
@@ -242,7 +270,8 @@ a {
   background: color-mix(in srgb, var(--color-paper) 88%, transparent);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--color-ink-mute);
 }
 
@@ -359,8 +388,8 @@ a {
 
 @media (hover: hover) {
   .lightbox-close:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
+    color: var(--color-ink);
+    border-color: var(--color-ink);
     background: var(--color-paper);
   }
 }
@@ -399,9 +428,11 @@ a {
   left: calc(100% + 0.5rem);
   top: 50%;
   font-family: var(--font-display);
+  font-weight: 400;
   font-size: 1.25rem;
+  font-optical-sizing: auto;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--color-ink);
   white-space: nowrap;
   pointer-events: none;
@@ -441,7 +472,9 @@ a {
   min-height: 44px;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--color-ink-mute);
   text-decoration: none;
   animation: navLinkIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -455,15 +488,17 @@ a {
   inset-inline: 0;
   bottom: 0.35rem;
   height: 1px;
-  background: var(--color-accent);
+  background: var(--color-ink);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
 }
 
 @media (hover: hover) {
   .nav-link:hover {
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
 
   .nav-link:hover::after {
@@ -472,10 +507,11 @@ a {
 }
 
 .nav-link--active {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .nav-link--active::after {
+  background: var(--color-accent);
   transform: scaleX(1);
 }
 
@@ -507,7 +543,7 @@ a {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -556,14 +592,6 @@ a {
   --btn-ripple-2: rgba(245, 242, 236, 0.24);
 }
 
-.btn-link--accent {
-  color: var(--color-paper);
-  background: var(--color-accent);
-  border: 1px solid var(--color-accent);
-  --btn-ripple-1: rgba(245, 242, 236, 0.14);
-  --btn-ripple-2: rgba(245, 242, 236, 0.24);
-}
-
 .btn-link:hover::before,
 .btn-link:hover::after {
   transform: translateX(0);
@@ -574,14 +602,8 @@ a {
     transform: translateY(-2px);
   }
 
-  .btn-link--light:hover,
-  .btn-link--dark:hover {
-    border-color: var(--color-accent);
-  }
-
-  .btn-link--accent:hover {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+  .btn-link--light:hover {
+    border-color: var(--color-ink);
   }
 }
 
@@ -633,7 +655,7 @@ a {
 
 @media (hover: hover) {
   .social-row:hover {
-    color: var(--color-accent);
+    color: var(--color-ink);
     transform: translateX(4px);
   }
 }

@@ -12,7 +12,7 @@ A responsive personal portfolio website built to showcase full-stack projects to
 
 ## Features
 
-- Warm editorial UI with Fraunces and IBM Plex typography
+- Warm editorial UI with Newsreader, Switzer, and Fragment Mono typography
 - Responsive layouts for mobile, tablet, and desktop
 - Sticky navigation with active section states and accessible mobile menu
 - Asymmetric hero with role, location, CTAs, and a dossier (background, availability)
