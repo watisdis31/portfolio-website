@@ -410,16 +410,11 @@ function ActionButton({
   href,
   className = "",
   dark = false,
-  accent = false,
   disabled = false,
   children,
   ...props
 }) {
-  const toneClass = accent
-    ? "btn-link--accent"
-    : dark
-      ? "btn-link--dark"
-      : "btn-link--light";
+  const toneClass = dark ? "btn-link--dark" : "btn-link--light";
   const classes = `btn-link ${toneClass} ${className}`.trim();
 
   if (disabled) {
@@ -445,11 +440,11 @@ function SectionHeading({ eyebrow, title, description }) {
   return (
     <header data-reveal className="max-w-3xl">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">
+      <h2 className="display-l mt-5 text-[clamp(2rem,4vw,2.75rem)] text-ink">
         {title}
       </h2>
       {description && (
-        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft">
+        <p className="mt-6 max-w-2xl text-base leading-8 text-ink-soft">
           {description}
         </p>
       )}
@@ -676,7 +671,7 @@ function ProjectImage({ project, compact = false }) {
 
 function ProjectMeta({ project, index, offline = false }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-mute">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-mute">
       <span>{String(index + 1).padStart(2, "0")}</span>
       <span aria-hidden="true">·</span>
       <span>
@@ -713,7 +708,7 @@ function ProjectLinks({ project }) {
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
-          accent
+          dark
         >
           Visit site <span className="ml-2" aria-hidden="true">↗</span>
         </ActionButton>
@@ -748,13 +743,13 @@ function ProjectDetails({ project }) {
         <p className="eyebrow">Key features</p>
         <ul className="mt-3 divide-y divide-rule border-y border-rule text-sm leading-6 text-ink-soft">
           {(project.keyFeatures ?? []).map((feature) => (
-            <li key={`${project.title}-${feature}`} className="py-2.5 pl-4 before:mr-2 before:text-accent before:content-['—']">
+            <li key={`${project.title}-${feature}`} className="py-2.5 pl-4 before:mr-2 before:text-ink-mute before:content-['—']">
               {feature}
             </li>
           ))}
         </ul>
       </div>
-      <p className="mt-5 font-mono text-[0.7rem] leading-5 text-ink-mute">
+      <p className="mt-5 font-mono text-[0.6875rem] leading-5 tracking-[0.08em] text-ink-mute">
         {project.techStack.join(" · ")}
       </p>
       <ProjectLinks project={project} />
@@ -881,7 +876,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => dispatch(toggleMenu())}
-            className="min-h-11 border border-rule px-4 font-mono text-xs text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
+            className="min-h-11 border border-rule px-4 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink md:hidden"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -898,7 +893,7 @@ export default function App() {
                   key={item.href}
                   href={item.href}
                   onClick={() => dispatch(closeMenu())}
-                  className="flex min-h-14 items-center border-b border-rule font-display text-2xl tracking-[-0.02em] text-ink transition-colors hover:text-accent"
+                  className="display-m flex min-h-14 items-center border-b border-rule text-[1.5rem] text-ink"
                 >
                   {item.label}
                 </a>
@@ -910,22 +905,22 @@ export default function App() {
 
       <main className="pt-[4.5rem]">
         <section id="home" className="scroll-mt-20 border-b border-rule">
-          <div className="page-shell grid gap-14 py-20 sm:py-28 lg:grid-cols-12 lg:gap-10 lg:py-36">
+          <div className="page-shell grid gap-16 py-24 sm:py-32 lg:grid-cols-12 lg:gap-10 lg:py-44">
             <div className="lg:col-span-7">
               <p data-reveal className="eyebrow">
-                Full-Stack Web Developer <span className="px-1 text-accent">·</span> North Jakarta, Indonesia
+                Full-Stack Web Developer <span className="px-1 text-ink-mute">·</span> North Jakarta, Indonesia
               </p>
               <h1
                 data-reveal
-                style={{ "--reveal-delay": "80ms", fontSize: "clamp(2.75rem, 8vw, 5.5rem)" }}
-                className="mt-6 max-w-4xl font-display leading-[0.94] tracking-[-0.055em]"
+                style={{ "--reveal-delay": "80ms", fontSize: "clamp(3rem, 8.5vw, 6rem)" }}
+                className="display-xl mt-8 max-w-[11.5ch]"
               >
                 Vincentius Edward
               </h1>
               <p
                 data-reveal
                 style={{ "--reveal-delay": "140ms" }}
-                className="mt-8 max-w-xl text-xl leading-8 text-ink-soft sm:text-2xl sm:leading-9"
+                className="mt-8 max-w-xl text-xl leading-8 text-ink-soft"
               >
                 Building responsive interfaces and reliable backend systems with clean, maintainable code.
               </p>
@@ -950,7 +945,7 @@ export default function App() {
               className="self-end lg:col-span-5 lg:pb-2"
             >
               <p className="eyebrow mb-4">Dossier</p>
-              <dl className="grid grid-cols-2 border-y border-rule font-mono text-xs leading-5">
+              <dl className="grid grid-cols-2 border-y border-rule font-mono text-[0.6875rem] leading-5 tracking-[0.06em]">
                 {[
                   ["Background", "F&B operations → web development"],
                   ["Availability", "Open to full-time roles"],
@@ -969,32 +964,32 @@ export default function App() {
         </section>
 
         <section id="about" className="scroll-mt-20 border-b border-rule">
-          <div className="page-shell py-20 sm:py-28 lg:py-32">
+          <div className="page-shell py-24 sm:py-32 lg:py-40">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-3">
                 <p className="eyebrow lg:sticky lg:top-28">01 — About</p>
               </div>
               <div className="lg:col-span-9">
                 <div data-reveal className="max-w-4xl">
-                  <p className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-ink sm:text-3xl">
+                  <p className="display-m text-[clamp(1.5rem,2.4vw,1.85rem)] text-ink">
                     I&apos;m a fullstack developer building web apps and business systems that real teams rely on every day. I care about making things that are fast, clear, and actually make people&apos;s work easier. Whether it&apos;s a landing page, a dashboard, or a full system, I want to build software that helps businesses grow.
                   </p>
-                  <p className="mt-8 max-w-3xl text-lg leading-8 text-ink-soft">
+                  <p className="mt-10 max-w-3xl text-base leading-8 text-ink-soft">
                     Before tech, I spent years in F&B as an Assistant Operations Manager, so I know what it&apos;s like to run a business on the ground. That&apos;s why I build with the people using it in mind.
                   </p>
                 </div>
 
-                <div data-reveal style={{ "--reveal-delay": "100ms" }} className="mt-20">
+                <div data-reveal style={{ "--reveal-delay": "100ms" }} className="mt-24">
                   <p className="eyebrow">Skills</p>
-                  <dl className="mt-5 border-t border-rule">
+                  <dl className="mt-6 border-t border-rule">
                     {skillGroups.map(([label, items]) => (
-                      <div key={label} className="grid gap-3 border-b border-rule py-5 md:grid-cols-[12rem_1fr] md:gap-8">
-                        <dt className="font-mono text-xs uppercase tracking-[0.06em] text-ink-mute">{label}</dt>
+                      <div key={label} className="grid gap-3 border-b border-rule py-6 md:grid-cols-[12rem_1fr] md:gap-8">
+                        <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-mute">{label}</dt>
                         <dd className="flex flex-wrap gap-x-2 gap-y-1 text-base text-ink">
                           {items.map((skill, index) => (
                             <span key={skill}>
                               {skill}
-                              {index < items.length - 1 && <span className="ml-2 text-accent">·</span>}
+                              {index < items.length - 1 && <span className="ml-2 text-ink-mute">·</span>}
                             </span>
                           ))}
                         </dd>
@@ -1008,14 +1003,14 @@ export default function App() {
         </section>
 
         <section id="projects" className="scroll-mt-20 border-b border-rule">
-          <div className="page-shell py-20 sm:py-28 lg:py-32">
+          <div className="page-shell py-24 sm:py-32 lg:py-40">
             <SectionHeading
               eyebrow="02 — Selected Work"
               title="Projects built around useful, real-world interactions."
               description="A selection of personal experiments and collaborative applications across frontend, backend, and product-focused work."
             />
 
-            <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
+            <div className="mt-20 space-y-28 sm:mt-24 sm:space-y-36">
               {featuredProjects.map((project, index) => (
                 <article
                   key={project.title}
@@ -1028,7 +1023,7 @@ export default function App() {
                   </div>
                   <div className={`lg:col-span-5 ${index % 2 ? "lg:order-1" : ""}`}>
                     <ProjectMeta project={project} index={projects.indexOf(project)} />
-                    <h3 className="mt-4 font-display text-3xl leading-tight tracking-[-0.03em] sm:text-4xl">{project.title}</h3>
+                    <h3 className="display-l mt-5 text-[clamp(1.85rem,3vw,2.35rem)]">{project.title}</h3>
                     <ProjectDetails project={project} />
                   </div>
                 </article>
@@ -1047,10 +1042,10 @@ export default function App() {
                       <ProjectMeta project={project} index={projects.indexOf(project)} offline />
                       <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="max-w-3xl">
-                          <h3 className="font-display text-2xl tracking-[-0.02em]">{project.title}</h3>
+                          <h3 className="display-m text-[1.5rem]">{project.title}</h3>
                           <p className="mt-2 text-sm leading-6 text-ink-soft">{project.desc}</p>
                           <p className="mt-3 text-sm leading-6 text-ink-soft">Role — {project.role}</p>
-                          <p className="mt-3 font-mono text-[0.7rem] leading-5 text-ink-mute">{project.techStack.join(" · ")}</p>
+                          <p className="mt-3 font-mono text-[0.6875rem] leading-5 tracking-[0.08em] text-ink-mute">{project.techStack.join(" · ")}</p>
                           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
                             {project.keyFeatures.map((feature) => <li key={feature}>— {feature}</li>)}
                           </ul>
@@ -1068,21 +1063,21 @@ export default function App() {
         </section>
 
         <section id="contact" className="scroll-mt-20">
-          <div className="page-shell py-20 sm:py-28 lg:py-36">
-            <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="page-shell py-24 sm:py-32 lg:py-44">
+            <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-7">
                 <p data-reveal className="eyebrow">03 — Contact</p>
-                <h2 data-reveal style={{ "--reveal-delay": "80ms", fontSize: "clamp(2.75rem, 7vw, 5.5rem)" }} className="mt-5 max-w-3xl font-display leading-[0.95] tracking-[-0.05em]">
+                <h2 data-reveal style={{ "--reveal-delay": "80ms", fontSize: "clamp(3rem, 7vw, 5.5rem)" }} className="display-xl mt-6 max-w-3xl">
                   Let’s work together
                 </h2>
-                <p data-reveal style={{ "--reveal-delay": "140ms" }} className="mt-7 max-w-lg text-lg leading-8 text-ink-soft">
+                <p data-reveal style={{ "--reveal-delay": "140ms" }} className="mt-8 max-w-lg text-base leading-8 text-ink-soft">
                   Full-stack developer with lots of hands-on experience building products across frontend and backend.
                 </p>
                 <a
                   data-reveal
                   style={{ "--reveal-delay": "200ms" }}
                   href="mailto:vincentiusedward31@gmail.com"
-                  className="link-underline mt-10 inline-block break-all font-display text-2xl tracking-[-0.03em] sm:text-3xl"
+                  className="link-underline display-m mt-12 inline-block break-all text-[1.5rem]"
                 >
                   vincentiusedward31@gmail.com
                 </a>
@@ -1091,9 +1086,9 @@ export default function App() {
                 <p className="eyebrow mb-4">Elsewhere</p>
                 <div>
                   {socialLinks.map((link) => (
-                    <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="social-row font-display text-2xl tracking-[-0.02em]">
+                    <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="social-row display-m text-[1.5rem]">
                       <span>{link.label}</span>
-                      <span className="font-sans text-lg" aria-hidden="true">↗</span>
+                      <span className="font-sans text-base" aria-hidden="true">↗</span>
                     </a>
                   ))}
                 </div>
@@ -1104,7 +1099,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-rule">
-        <div className="page-shell flex flex-col gap-3 py-6 font-mono text-[0.7rem] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
+        <div className="page-shell flex flex-col gap-3 py-8 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Vincentius Edward</span>
           <span>North Jakarta, Indonesia</span>
           <a href="#home" className="link-underline">Back to top ↑</a>
