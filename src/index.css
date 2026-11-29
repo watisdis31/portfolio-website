@@ -52,7 +52,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-optical-sizing: auto;
   text-wrap: balance;
 }
@@ -65,19 +65,19 @@ h3 {
 }
 
 .display-xl {
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 0.98;
 }
 
 .display-l {
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.018em;
   line-height: 1.08;
 }
 
 .display-m {
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.28;
 }
@@ -428,7 +428,7 @@ a {
   left: calc(100% + 0.5rem);
   top: 50%;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.25rem;
   font-optical-sizing: auto;
   line-height: 1;
