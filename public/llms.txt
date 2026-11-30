@@ -1,0 +1,14 @@
+# Vincentius Edward
+
+Vincentius Edward is a full stack web developer in Jakarta, Indonesia. This site is his portfolio: https://watisdis31.web.id/.
+
+He builds web apps and business systems across frontend and backend, and is open to full time roles.
+
+## Site
+
+- / is a single page with about, skills, selected projects, and contact.
+
+## Links
+
+- GitHub: https://github.com/watisdis31
+- LinkedIn: https://www.linkedin.com/in/vincentius-edward-8905509a/

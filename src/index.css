@@ -5,7 +5,7 @@
   --color-paper-deep: #ebe6dc;
   --color-ink: #141210;
   --color-ink-soft: #4f4a43;
-  --color-ink-mute: #847d73;
+  --color-ink-mute: #6b655c;
   --color-rule: #d9d3c7;
   --color-accent: #8a2e24;
   --color-accent-hover: #6f241c;
@@ -47,6 +47,28 @@ body {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
+
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 
 h1,
 h2,
@@ -714,5 +736,13 @@ a {
   article:hover .frame img,
   .social-row:hover {
     transform: none;
+  }
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

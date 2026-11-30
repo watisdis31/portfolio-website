@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { closeMenu, toggleMenu } from "./features/ui/uiSlice";
+import { projectImageSizes } from "./projectImageSizes";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -14,7 +15,7 @@ const projects = [
   {
     title: "iClus Reborn",
     desc: "One of the projects I worked on at PT Killian Teknologi Indonesia. iClus Reborn is a claims platform for airline passenger cases, covering the full path from first submission through review and settlement on a single product. We developed it with Indonesian airline partners, so each carrier gets its own workspace while insurers and admins work the same cases from their own menus. I focused on the frontend, building the role-specific and airline-specific surfaces in React with Vite and Vue with Nuxt.",
-    image: "/projects/iclus-8.png",
+    image: "/projects/iclus-8.webp",
     imageRatio: "16 / 10",
     teamSize: 2,
     featured: true,
@@ -34,20 +35,20 @@ const projects = [
     githubUrl: "",
     githubDisabled: true,
     images: [
-      "/projects/iclus-8.png",
-      "/projects/iclus-1.png",
-      "/projects/iclus-2.png",
-      "/projects/iclus-3.png",
-      "/projects/iclus-4.png",
-      "/projects/iclus-5.png",
-      "/projects/iclus-6.png",
-      "/projects/iclus-7.png",
+      "/projects/iclus-8.webp",
+      "/projects/iclus-1.webp",
+      "/projects/iclus-2.webp",
+      "/projects/iclus-3.webp",
+      "/projects/iclus-4.webp",
+      "/projects/iclus-5.webp",
+      "/projects/iclus-6.webp",
+      "/projects/iclus-7.webp",
     ],
   },
   {
     title: "Phoenix",
     desc: "One of the projects I worked on at PT Killian Teknologi Indonesia. A web-based Enterprise Resource Planning (ERP) application that helps companies manage business operations efficiently. It supports HRD data management, policy recording, and financial operations so company processes stay structured, transparent, and integrated on a single platform. I mainly worked on the insurance claim module, operational modules such as task management, and the calendar module.",
-    image: "/projects/phoenix-1.png",
+    image: "/projects/phoenix-1.webp",
     imageRatio: "16 / 10",
     teamSize: 2,
     featured: true,
@@ -67,22 +68,22 @@ const projects = [
     githubUrl: "",
     githubDisabled: true,
     images: [
-      "/projects/phoenix-1.png",
-      "/projects/phoenix-2.png",
-      "/projects/phoenix-3.png",
-      "/projects/phoenix-4.png",
-      "/projects/phoenix-5.png",
-      "/projects/phoenix-6.png",
-      "/projects/phoenix-7.png",
-      "/projects/phoenix-8.png",
-      "/projects/phoenix-9.png",
-      "/projects/phoenix-10.png",
+      "/projects/phoenix-1.webp",
+      "/projects/phoenix-2.webp",
+      "/projects/phoenix-3.webp",
+      "/projects/phoenix-4.webp",
+      "/projects/phoenix-5.webp",
+      "/projects/phoenix-6.webp",
+      "/projects/phoenix-7.webp",
+      "/projects/phoenix-8.webp",
+      "/projects/phoenix-9.webp",
+      "/projects/phoenix-10.webp",
     ],
   },
   {
     title: "Split Bill Calculator 2.0",
     desc: "The rewrite I kept coming back to. The first version encoded a whole order into a URL and did the math. 2.0 is that same idea, rebuilt with a tighter interface and a real backend. You open a bill, itemize the order, apply tax, service, and discounts, then hand someone a link. A receipt photo goes through Google GenAI so the line items land on the bill instead of being typed by hand, and anything the scan misses stays editable. Bills persist in PostgreSQL through a REST API, so a split can be reopened later. Friends claim what they ordered and see their own share. They never need an account to do it.",
-    image: "/projects/split-bill-v2-1.png",
+    image: "/projects/split-bill-v2-1.webp",
     imageRatio: "16 / 10",
     teamSize: 1,
     kind: "personal",
@@ -109,20 +110,20 @@ const projects = [
     liveUrl: "https://ezsplitbill.vercel.app/",
     githubUrl: "https://github.com/watisdis31/Split-Bill-Calculator-v2",
     images: [
-      "/projects/split-bill-v2-1.png",
-      "/projects/split-bill-v2-6.png",
-      "/projects/split-bill-v2-7.png",
-      "/projects/split-bill-v2-8.png",
-      "/projects/split-bill-v2-3.png",
-      "/projects/split-bill-v2-5.png",
-      "/projects/split-bill-v2-2.png",
-      "/projects/split-bill-v2-4.png",
+      "/projects/split-bill-v2-1.webp",
+      "/projects/split-bill-v2-6.webp",
+      "/projects/split-bill-v2-7.webp",
+      "/projects/split-bill-v2-8.webp",
+      "/projects/split-bill-v2-3.webp",
+      "/projects/split-bill-v2-5.webp",
+      "/projects/split-bill-v2-2.webp",
+      "/projects/split-bill-v2-4.webp",
     ],
   },
   {
     title: "PendengarMu",
     desc: "Hacktiv8 Final Project where we made a web based application for people who are struggling with mental health, users can fill out the form we have and then based on the user's data, the app will recommend to them lots of psychiatrists that cater to their problems. ",
-    image: "/projects/pendengarMu.png",
+    image: "/projects/pendengarMu.webp",
     imageRatio: "16 / 10",
     teamSize: 6,
     kind: "hacktiv8",
@@ -153,20 +154,20 @@ const projects = [
     githubUrl:
       "https://github.com/Final-Project-H8-FSJS-RMT-069-P3/pendengarMu",
     images: [
-      "/projects/pendengarMu-1.png",
-      "/projects/pendengarMu-2.png",
-      "/projects/pendengarMu-3.png",
-      "/projects/pendengarMu-4.png",
-      "/projects/pendengarMu-5.png",
-      "/projects/pendengarMu-6.png",
-      "/projects/pendengarMu-7.png",
-      "/projects/pendengarMu-8.png",
+      "/projects/pendengarMu-1.webp",
+      "/projects/pendengarMu-2.webp",
+      "/projects/pendengarMu-3.webp",
+      "/projects/pendengarMu-4.webp",
+      "/projects/pendengarMu-5.webp",
+      "/projects/pendengarMu-6.webp",
+      "/projects/pendengarMu-7.webp",
+      "/projects/pendengarMu-8.webp",
     ],
   },
   {
     title: "Split Bill Calculator",
     desc: "A lightweight, no-nonsense web tool designed to eliminate the friction of splitting group bills. By encoding data directly into the URL, this app allows users to itemize orders, calculate taxes/discounts, and generate a unique, sharable link.",
-    image: "/projects/split-bill.png",
+    image: "/projects/split-bill.webp",
     imageRatio: "16 / 10",
     teamSize: 2,
     kind: "personal",
@@ -183,15 +184,15 @@ const projects = [
     liveUrl: "https://easypaycalc.vercel.app",
     githubUrl: "https://github.com/watisdis31/Split-bill-calculator",
     images: [
-      "/projects/split-bill-1.png",
-      "/projects/split-bill-2.png",
-      "/projects/split-bill-3.png",
+      "/projects/split-bill-1.webp",
+      "/projects/split-bill-2.webp",
+      "/projects/split-bill-3.webp",
     ],
   },
   {
     title: "EZ-Budgeting",
     desc: "A personal project for myself where I made a simple personal finance tracker that shows me where my money goes because I'm bad at keeping track of my expenses.",
-    image: "/projects/ez-budgeting.png",
+    image: "/projects/ez-budgeting.webp",
     imageRatio: "16 / 10",
     teamSize: 1,
     kind: "personal",
@@ -211,7 +212,7 @@ const projects = [
   {
     title: "Life RPG",
     desc: "A fun little project about gamified productivity tracker that transforms daily tasks into quest-based leveling. It bridges the gap between classic RPG mechanics and life organization.",
-    image: "/projects/life-rpg.png",
+    image: "/projects/life-rpg.webp",
     imageRatio: "16 / 10",
     teamSize: 1,
     kind: "personal",
@@ -231,7 +232,7 @@ const projects = [
   {
     title: "Pokedex Database",
     desc: "Hacktiv8 Project where I made a Pokemon database using PokeAPI (a public REST API) and have team building features, meta build recommendation from AI for competitive team building. Website is not available because we've stopped the backend server.",
-    image: "/projects/no-photo.png",
+    image: "/projects/no-photo.webp",
     imageRatio: "16 / 10",
     teamSize: 1,
     kind: "hacktiv8",
@@ -269,7 +270,7 @@ const projects = [
   {
     title: "UKEA E-commerce App",
     desc: "Hacktiv8 Project about an e-commerce app for staff to maintain stocks and sales. Website is not available because we've stopped the backend server.",
-    image: "/projects/ukea.png",
+    image: "/projects/ukea.webp",
     imageRatio: "16 / 10",
     teamSize: 1,
     kind: "hacktiv8",
@@ -309,7 +310,7 @@ const projects = [
   {
     title: "Personal Indie Website",
     desc: "A fun personal project for myself when I discovered people were trying to make their own personal indie website and bring back the Y2K era.",
-    image: "/projects/indie-website.png",
+    image: "/projects/indie-website.webp",
     imageRatio: "16 / 10",
     teamSize: 1,
     kind: "personal",
@@ -325,16 +326,16 @@ const projects = [
     liveUrl: "https://watisdis31.nekoweb.org",
     githubUrl: "https://github.com/watisdis31/personal-indie-website",
     images: [
-      "/projects/indie-website.png",
-      "/projects/indie-website-2.png",
-      "/projects/indie-website-3.png",
-      "/projects/indie-website-4.png",
+      "/projects/indie-website.webp",
+      "/projects/indie-website-2.webp",
+      "/projects/indie-website-3.webp",
+      "/projects/indie-website-4.webp",
     ],
   },
   {
     title: "Social Media Website",
     desc: "Hacktiv8 Group Project where we made a social media app similar to X and facebook. Website is not available because we've stopped the backend server.",
-    image: "/projects/kitabmuka.png",
+    image: "/projects/kitabmuka.webp",
     imageRatio: "16 / 10",
     teamSize: 3,
     kind: "hacktiv8",
@@ -499,13 +500,6 @@ function ProjectImage({ project, compact = false }) {
   };
 
   useEffect(() => {
-    project.images?.forEach((src) => {
-      const preload = new Image();
-      preload.src = src;
-    });
-  }, [project.images]);
-
-  useEffect(() => {
     if (!zoomed) return undefined;
 
     const onKeyDown = (event) => {
@@ -553,7 +547,9 @@ function ProjectImage({ project, compact = false }) {
           className={slideClass}
           src={current}
           alt={alt}
-          loading="lazy"
+          width={projectImageSizes[current]?.width}
+          height={projectImageSizes[current]?.height}
+          loading={index === 0 ? "lazy" : "eager"}
           decoding="async"
           style={{
             objectFit: project.imageFit ?? "contain",
@@ -661,7 +657,15 @@ function ProjectImage({ project, compact = false }) {
                 </p>
               </>
             )}
-            <img key={current} className={slideClass} src={current} alt={alt} />
+            <img
+              key={current}
+              className={slideClass}
+              src={current}
+              alt={alt}
+              width={projectImageSizes[current]?.width}
+              height={projectImageSizes[current]?.height}
+              decoding="async"
+            />
           </div>,
           document.body,
         )}
@@ -836,6 +840,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <header className="header-reveal fixed inset-x-0 top-0 z-50 border-b border-rule bg-paper">
         <div className="page-shell flex h-[4.5rem] items-center justify-between">
           <a
@@ -903,7 +910,7 @@ export default function App() {
         )}
       </header>
 
-      <main className="pt-[4.5rem]">
+      <main id="main-content" className="pt-[4.5rem]">
         <section id="home" className="scroll-mt-20 border-b border-rule">
           <div className="page-shell grid gap-16 py-24 sm:py-32 lg:grid-cols-12 lg:gap-10 lg:py-44">
             <div className="lg:col-span-7">
@@ -967,7 +974,7 @@ export default function App() {
           <div className="page-shell py-24 sm:py-32 lg:py-40">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-3">
-                <p className="eyebrow lg:sticky lg:top-28">01 — About</p>
+                <h2 className="eyebrow lg:sticky lg:top-28">About and skills</h2>
               </div>
               <div className="lg:col-span-9">
                 <div data-reveal className="max-w-4xl">
@@ -1100,7 +1107,7 @@ export default function App() {
 
       <footer className="border-t border-rule">
         <div className="page-shell flex flex-col gap-3 py-8 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Vincentius Edward</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Vincentius Edward</span>
           <span>North Jakarta, Indonesia</span>
           <a href="#home" className="link-underline">Back to top ↑</a>
         </div>

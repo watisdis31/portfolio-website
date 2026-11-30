@@ -1,0 +1,27 @@
+{
+  "name": "Vincentius Edward",
+  "short_name": "Vincentius Edward",
+  "description": "Vincentius Edward, full stack web developer in North Jakarta, Indonesia. Web apps across frontend, backend, and product work. Open to full time roles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#f5f2ec",
+  "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
